@@ -1,60 +1,242 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- FIXME: Replace the display name here and in the heading below. -->
-    <title>Your Display Name's Portfolio</title>
-    <link rel="stylesheet" href="./style/hero.css" />
-    <link rel="stylesheet" href="./style/main.css" />
-  </head>
-  <body>
-    <header class="hero">
-      <h1>Your Display Name's Portfolio</h1>
-      <a href="#projects">View projects</a>
-    </header>
-    <main>
-      <section class="info" id="about-me">
-        <div class="about-me">
-          <h2>About Me</h2>
-          <p>FIXME — Introduce yourself and share what you like to design.</p>
+<html lang="en" data-theme="night">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- FIXME: use a first name or nickname only (public site!) -->
+  <title>FIXME_NAME | Web Design Portfolio</title>
+  <meta name="description" content="A soccer-themed web design portfolio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Unbounded:wght@500;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style/main.css">
+  <link rel="stylesheet" href="style/hero.css">
+</head>
+
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress-ball"></span></div>
+
+  <header class="nav">
+    <a class="brand" href="#top">FIXME_NAME</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="citations.html">Credits</a>
+    </nav>
+    <div class="controls">
+      <button id="theme-btn" type="button" aria-pressed="false">Day match</button>
+      <button id="fx-btn" type="button" aria-pressed="true">Effects on</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="pitch-lines" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect x="30" y="30" width="940" height="540" pathLength="1" />
+        <line x1="500" y1="30" x2="500" y2="570" pathLength="1" />
+        <circle cx="500" cy="300" r="90" pathLength="1" />
+        <rect x="30" y="150" width="150" height="300" pathLength="1" />
+        <rect x="820" y="150" width="150" height="300" pathLength="1" />
+        <path d="M30 30 q24 0 24 24 M970 30 q-24 0 -24 24 M30 570 q24 0 24 -24 M970 570 q-24 0 -24 -24"
+          pathLength="1" />
+      </svg>
+
+      <div class="hero-copy wrap">
+        <h1 id="hero-title">Play it<br>forward.</h1>
+        <p class="lede">Hi, I'm FIXME_NAME. I build websites the way a midfielder plays: read the whole pitch, then make
+          the pass that opens it up.</p>
+        <p class="hint" id="hint">Move your pointer to dribble. Click anywhere to shoot.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#projects">See the projects</a>
+          <button class="btn ghost" id="shoot-btn" type="button">Take a shot</button>
         </div>
-      </section>
-      <nav id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Projects</h2>
-        <ul>
-          <li><a href="#cyoa">Choose Your Own Adventure</a></li>
-          <li><a href="#recipe">Recipe</a></li>
-          <li><a href="#bc">Business Card</a></li>
-          <li><a href="#imitation">Imitation</a></li>
-          <li><a href="#zen-garden">CSS Zen Garden</a></li>
-        </ul>
-      </nav>
-      <section id="cyoa">
-        <h2>Choose Your Own Adventure</h2>
-        <p>FIXME — Explain how you designed the choices. Add your live project and source links.</p>
-      </section>
-      <section id="recipe">
-        <h2>My Recipe Project</h2>
-        <p>FIXME — Explain your recipe layout and typography. Add your real published page and source repository links here.</p>
-      </section>
-      <section id="bc">
-        <h2>Business Card</h2>
-        <p>FIXME — Describe a layout choice. Add your live project and source links.</p>
-      </section>
-      <section id="imitation">
-        <h2>My Imitation Project</h2>
-        <p>FIXME — Link both your fixed imitation and responsive adaptation. Add your real published page and source repository links here.</p>
-      </section>
-      <section id="zen-garden">
-        <h2>My CSS Zen Garden Project</h2>
-        <p>FIXME — Link your published design and, once available, your shared gallery design URL. Add your real published page and source repository links here.</p>
-      </section>
-      <section id="attribution">
-        <h2>Sources &amp; Attribution</h2>
-        <p><a href="citations.html">Citations and AI acknowledgments</a></p>
-      </section>
-    </main>
-    <script src="scripts/main.js"></script>
-  </body>
+      </div>
+
+      <div class="goal" id="goal" aria-hidden="true"><i></i></div>
+      <div class="scoreboard" aria-live="polite">Goals <strong id="score">0</strong></div>
+      <svg class="ball" id="ball" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#fff" stroke="#06182b" stroke-width="1.5" />
+        <polygon points="20,12 27,17 24,26 16,26 13,17" fill="#06182b" />
+        <path d="M20 12V3M27 17l9-3M24 26l6 8M16 26l-6 8M13 17l-9-3" stroke="#06182b" stroke-width="1.5" fill="none" />
+      </svg>
+    </section>
+
+    <section id="about" class="wrap about" aria-labelledby="about-title">
+      <h2 id="about-title">About me</h2>
+      <div class="about-grid">
+        <div>
+          <!-- FIXME: rewrite in your own voice -->
+          <p>FIXME: Write 2 to 4 sentences about you. What got you into web design? What do you like making?</p>
+          <p>FIXME: Mention soccer if it is part of your life: the position you play, your club, a favorite moment.</p>
+        </div>
+        <dl class="lineup">
+          <dt>Position</dt>
+          <dd>FIXME (e.g. Midfield)</dd>
+          <dt>Home club</dt>
+          <dd>FIXME</dd>
+          <dt>Favorite CSS trick</dt>
+          <dd>FIXME</dd>
+          <dt>Currently learning</dt>
+          <dd>FIXME</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <p class="intro">Six Web Design projects. Two are featured with more detail. Open any card to read what I made, a
+        choice I made, and what I learned.</p>
+
+      <div class="toolbar" role="group" aria-label="Project view">
+        <button type="button" data-filter="all" aria-pressed="true">All projects</button>
+        <button type="button" data-filter="showcase" aria-pressed="false">Showcase only</button>
+        <button type="button" data-layout="grid" aria-pressed="true">Grid</button>
+        <button type="button" data-layout="list" aria-pressed="false">List</button>
+      </div>
+
+      <div class="projects" id="project-list">
+
+        <article class="card feature" data-showcase="true">
+          <p class="badge">Showcase</p>
+          <h3>Choose Your Own Adventure</h3>
+          <p>FIXME: one-line summary of your CYOA story and who made it with you.</p>
+          <details>
+            <summary>Show details</summary>
+            <div class="body">
+              <h4>What I made</h4>
+              <p>FIXME</p>
+              <h4>A choice I made</h4>
+              <p>FIXME</p>
+              <h4>What I learned</h4>
+              <p>FIXME</p>
+              <h4>Extra detail (showcase)</h4>
+              <p>FIXME: add a screenshot, a hard bug you fixed, or code you are proud of.</p>
+            </div>
+          </details>
+          <p class="links"><a href="#" aria-disabled="true">Live page (FIXME)</a> <a href="#" aria-disabled="true">Team
+              repo (FIXME)</a></p>
+        </article>
+
+        <article class="card feature" data-showcase="true">
+          <p class="badge">Showcase</p>
+          <h3>CSS Zen Garden</h3>
+          <p>FIXME: one-line summary of your Zen Garden design.</p>
+          <details>
+            <summary>Show details</summary>
+            <div class="body">
+              <h4>What I made</h4>
+              <p>FIXME</p>
+              <h4>A choice I made</h4>
+              <p>FIXME</p>
+              <h4>What I learned</h4>
+              <p>FIXME</p>
+              <h4>Extra detail (showcase)</h4>
+              <p>FIXME</p>
+            </div>
+          </details>
+          <p class="links"><a href="#" aria-disabled="true">My preview (FIXME)</a> <a href="#"
+              aria-disabled="true">Gallery link (add when shared)</a> <a href="#" aria-disabled="true">Repo (FIXME)</a>
+          </p>
+        </article>
+
+        <article class="card" data-showcase="false">
+          <h3>Recipe</h3>
+          <p>FIXME: one-line summary.</p>
+          <details>
+            <summary>Show details</summary>
+            <div class="body">
+              <h4>What I made</h4>
+              <p>FIXME</p>
+              <h4>A choice I made</h4>
+              <p>FIXME</p>
+              <h4>What I learned</h4>
+              <p>FIXME</p>
+            </div>
+          </details>
+          <p class="links"><a href="#" aria-disabled="true">Live page (FIXME)</a> <a href="#" aria-disabled="true">Repo
+              (FIXME)</a></p>
+        </article>
+
+        <article class="card" data-showcase="false">
+          <h3>Business Card</h3>
+          <p>FIXME: one-line summary.</p>
+          <details>
+            <summary>Show details</summary>
+            <div class="body">
+              <h4>What I made</h4>
+              <p>FIXME</p>
+              <h4>A choice I made</h4>
+              <p>FIXME</p>
+              <h4>What I learned</h4>
+              <p>FIXME</p>
+            </div>
+          </details>
+          <p class="links"><a href="#" aria-disabled="true">Live page (FIXME)</a> <a href="#" aria-disabled="true">Repo
+              (FIXME)</a></p>
+        </article>
+
+        <article class="card" data-showcase="false">
+          <h3>Imitation, version 1</h3>
+          <p>FIXME: what site did you imitate?</p>
+          <details>
+            <summary>Show details</summary>
+            <div class="body">
+              <h4>What I made</h4>
+              <p>FIXME</p>
+              <h4>A choice I made</h4>
+              <p>FIXME</p>
+              <h4>What I learned</h4>
+              <p>FIXME</p>
+            </div>
+          </details>
+          <p class="links"><a href="#" aria-disabled="true">Live page (FIXME)</a> <a href="#" aria-disabled="true">Repo
+              (FIXME)</a></p>
+        </article>
+
+        <article class="card" data-showcase="false">
+          <h3>Imitation, version 2</h3>
+          <p>FIXME: how is this version different?</p>
+          <details>
+            <summary>Show details</summary>
+            <div class="body">
+              <h4>What I made</h4>
+              <p>FIXME</p>
+              <h4>A choice I made</h4>
+              <p>FIXME</p>
+              <h4>What I learned</h4>
+              <p>FIXME</p>
+            </div>
+          </details>
+          <p class="links"><a href="#" aria-disabled="true">Live page (FIXME)</a> <a href="#" aria-disabled="true">Repo
+              (FIXME)</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Images, fonts, code and AI help are credited on the <a href="citations.html">credits page</a>.</p>
+  </footer>
+
+  <!-- Easter egg: type "goal" anywhere on the page -->
+  <dialog id="arcade" aria-labelledby="arcade-title">
+    <h2 id="arcade-title">Penalty shootout</h2>
+    <p id="hud" aria-live="polite"></p>
+    <canvas id="pitch-canvas" width="640" height="360"
+      aria-label="Penalty shootout game. Use the aim buttons below to play with a keyboard."></canvas>
+    <div class="arcade-actions">
+      <button type="button" data-aim="0.17">Aim left</button>
+      <button type="button" data-aim="0.5">Aim centre</button>
+      <button type="button" data-aim="0.83">Aim right</button>
+      <button type="button" id="again">Play again</button>
+      <button type="button" id="leave">Back to portfolio</button>
+    </div>
+  </dialog>
+
+  <script src="scripts/main.js"></script>
+</body>
+
 </html>
