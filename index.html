@@ -1,242 +1,316 @@
+```html
 <!DOCTYPE html>
-<html lang="en" data-theme="night">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- FIXME: use a first name or nickname only (public site!) -->
-  <title>FIXME_NAME | Web Design Portfolio</title>
-  <meta name="description" content="A soccer-themed web design portfolio.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Beyond the Walls | Personal Portfolio</title>
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Unbounded:wght@500;800&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
     rel="stylesheet">
+
+  <!-- Website Stylesheets -->
   <link rel="stylesheet" href="style/main.css">
   <link rel="stylesheet" href="style/hero.css">
 </head>
 
 <body>
-  <a class="skip" href="#about">Skip to content</a>
-  <div class="progress" aria-hidden="true"><span class="progress-ball"></span></div>
 
-  <header class="nav">
-    <a class="brand" href="#top">FIXME_NAME</a>
-    <nav aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="citations.html">Credits</a>
-    </nav>
-    <div class="controls">
-      <button id="theme-btn" type="button" aria-pressed="false">Day match</button>
-      <button id="fx-btn" type="button" aria-pressed="true">Effects on</button>
+  <!-- LOADING SCREEN -->
+  <div class="loader" id="loader">
+    <div class="loader-content">
+      <h2>BEYOND THE WALLS</h2>
+      <p>SCANNING MILITARY DATABASE...</p>
+      <div class="loader-bar"></div>
     </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <a href="#home" class="logo">翼 <span>WALLS</span></a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+      ☰
+    </button>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#characters">CHARACTERS</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="citations.html">ARCHIVES</a>
+    </nav>
   </header>
 
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <svg class="pitch-lines" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect x="30" y="30" width="940" height="540" pathLength="1" />
-        <line x1="500" y1="30" x2="500" y2="570" pathLength="1" />
-        <circle cx="500" cy="300" r="90" pathLength="1" />
-        <rect x="30" y="150" width="150" height="300" pathLength="1" />
-        <rect x="820" y="150" width="150" height="300" pathLength="1" />
-        <path d="M30 30 q24 0 24 24 M970 30 q-24 0 -24 24 M30 570 q24 0 24 -24 M970 570 q-24 0 -24 -24"
-          pathLength="1" />
-      </svg>
+  <!-- HERO SECTION -->
+  <main>
 
-      <div class="hero-copy wrap">
-        <h1 id="hero-title">Play it<br>forward.</h1>
-        <p class="lede">Hi, I'm FIXME_NAME. I build websites the way a midfielder plays: read the whole pitch, then make
-          the pass that opens it up.</p>
-        <p class="hint" id="hint">Move your pointer to dribble. Click anywhere to shoot.</p>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="hero-eyebrow">THE WORLD BEYOND THE WALLS</p>
+
+        <h1>
+          BEYOND
+          <span>THE WALLS</span>
+        </h1>
+
+        <p class="hero-description">
+          The world is cruel. But it is also very beautiful.
+          Explore the records, the people, and the stories
+          that shaped humanity's fight for freedom.
+        </p>
+
         <div class="hero-actions">
-          <a class="btn" href="#projects">See the projects</a>
-          <button class="btn ghost" id="shoot-btn" type="button">Take a shot</button>
+          <a href="#projects">EXPLORE PORTFOLIO</a>
+          <a href="#about">DISCOVER MORE</a>
+        </div>
+
+        <div class="hero-status">
+          <span>WALL MARIA</span>
+          <span>35° 41' N / 139° 41' E</span>
+          <span>FILE 001</span>
         </div>
       </div>
 
-      <div class="goal" id="goal" aria-hidden="true"><i></i></div>
-      <div class="scoreboard" aria-live="polite">Goals <strong id="score">0</strong></div>
-      <svg class="ball" id="ball" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="19" fill="#fff" stroke="#06182b" stroke-width="1.5" />
-        <polygon points="20,12 27,17 24,26 16,26 13,17" fill="#06182b" />
-        <path d="M20 12V3M27 17l9-3M24 26l6 8M16 26l-6 8M13 17l-9-3" stroke="#06182b" stroke-width="1.5" fill="none" />
-      </svg>
+      <div class="hero-scroll">
+        <span>SCROLL TO EXPLORE</span>
+        <div class="scroll-line"></div>
+      </div>
     </section>
 
-    <section id="about" class="wrap about" aria-labelledby="about-title">
-      <h2 id="about-title">About me</h2>
-      <div class="about-grid">
-        <div>
-          <!-- FIXME: rewrite in your own voice -->
-          <p>FIXME: Write 2 to 4 sentences about you. What got you into web design? What do you like making?</p>
-          <p>FIXME: Mention soccer if it is part of your life: the position you play, your club, a favorite moment.</p>
+    <!-- WARNING BAR -->
+    <div class="warning-bar">
+      ⚠ TITAN ACTIVITY DETECTED ⚠ HUMANITY MUST STAND TOGETHER
+      ⚠ OUTER WALL SECURITY BREACH ⚠ FREEDOM IS BEYOND THE WALLS
+    </div>
+
+    <!-- ABOUT ME -->
+    <section class="section about-section" id="about">
+      <div class="section-heading">
+        <p class="section-label">01 / PERSONNEL FILE</p>
+        <h2>THE PERSON BEHIND THE SCREEN</h2>
+      </div>
+
+      <div class="about-content">
+        <div class="about-image">
+          <img src="images/profile.jpg" alt="Personal portrait">
         </div>
-        <dl class="lineup">
-          <dt>Position</dt>
-          <dd>FIXME (e.g. Midfield)</dd>
-          <dt>Home club</dt>
-          <dd>FIXME</dd>
-          <dt>Favorite CSS trick</dt>
-          <dd>FIXME</dd>
-          <dt>Currently learning</dt>
-          <dd>FIXME</dd>
-        </dl>
-      </div>
-    </section>
 
-    <section id="projects" class="wrap" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <p class="intro">Six Web Design projects. Two are featured with more detail. Open any card to read what I made, a
-        choice I made, and what I learned.</p>
-
-      <div class="toolbar" role="group" aria-label="Project view">
-        <button type="button" data-filter="all" aria-pressed="true">All projects</button>
-        <button type="button" data-filter="showcase" aria-pressed="false">Showcase only</button>
-        <button type="button" data-layout="grid" aria-pressed="true">Grid</button>
-        <button type="button" data-layout="list" aria-pressed="false">List</button>
-      </div>
-
-      <div class="projects" id="project-list">
-
-        <article class="card feature" data-showcase="true">
-          <p class="badge">Showcase</p>
-          <h3>Choose Your Own Adventure</h3>
-          <p>FIXME: one-line summary of your CYOA story and who made it with you.</p>
-          <details>
-            <summary>Show details</summary>
-            <div class="body">
-              <h4>What I made</h4>
-              <p>FIXME</p>
-              <h4>A choice I made</h4>
-              <p>FIXME</p>
-              <h4>What I learned</h4>
-              <p>FIXME</p>
-              <h4>Extra detail (showcase)</h4>
-              <p>FIXME: add a screenshot, a hard bug you fixed, or code you are proud of.</p>
-            </div>
-          </details>
-          <p class="links"><a href="#" aria-disabled="true">Live page (FIXME)</a> <a href="#" aria-disabled="true">Team
-              repo (FIXME)</a></p>
-        </article>
-
-        <article class="card feature" data-showcase="true">
-          <p class="badge">Showcase</p>
-          <h3>CSS Zen Garden</h3>
-          <p>FIXME: one-line summary of your Zen Garden design.</p>
-          <details>
-            <summary>Show details</summary>
-            <div class="body">
-              <h4>What I made</h4>
-              <p>FIXME</p>
-              <h4>A choice I made</h4>
-              <p>FIXME</p>
-              <h4>What I learned</h4>
-              <p>FIXME</p>
-              <h4>Extra detail (showcase)</h4>
-              <p>FIXME</p>
-            </div>
-          </details>
-          <p class="links"><a href="#" aria-disabled="true">My preview (FIXME)</a> <a href="#"
-              aria-disabled="true">Gallery link (add when shared)</a> <a href="#" aria-disabled="true">Repo (FIXME)</a>
+        <div class="about-text">
+          <h3>MY NAME IS PAULO</h3>
+          <p>
+            Welcome to my personal portfolio. I'm a student learning
+            web design, coding, and creative technology.
           </p>
+          <p>
+            This website represents my progress throughout Web Design 1.
+            Each project shows something new I learned and the creativity
+            I developed along the way.
+          </p>
+          <p>
+            My goal is to keep improving, experiment with new ideas,
+            and build websites that stand out.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARACTERS -->
+    <section class="section characters-section" id="characters">
+      <div class="section-heading">
+        <p class="section-label">02 / MILITARY PERSONNEL</p>
+        <h2>THE FACES OF HUMANITY</h2>
+        <p>Explore the characters who inspired this world.</p>
+      </div>
+
+      <div class="character-grid">
+        <article class="character-card">
+          <img src="images/eren.jpg" alt="Eren Yeager">
+          <div class="character-info">
+            <h3>EREN YEAGER</h3>
+            <p>THE FIGHT FOR FREEDOM</p>
+          </div>
         </article>
 
-        <article class="card" data-showcase="false">
-          <h3>Recipe</h3>
-          <p>FIXME: one-line summary.</p>
-          <details>
-            <summary>Show details</summary>
-            <div class="body">
-              <h4>What I made</h4>
-              <p>FIXME</p>
-              <h4>A choice I made</h4>
-              <p>FIXME</p>
-              <h4>What I learned</h4>
-              <p>FIXME</p>
-            </div>
-          </details>
-          <p class="links"><a href="#" aria-disabled="true">Live page (FIXME)</a> <a href="#" aria-disabled="true">Repo
-              (FIXME)</a></p>
+        <article class="character-card">
+          <img src="images/levi.jpg" alt="Levi Ackerman">
+          <div class="character-info">
+            <h3>LEVI ACKERMAN</h3>
+            <p>HUMANITY'S STRONGEST</p>
+          </div>
         </article>
 
-        <article class="card" data-showcase="false">
-          <h3>Business Card</h3>
-          <p>FIXME: one-line summary.</p>
-          <details>
-            <summary>Show details</summary>
-            <div class="body">
-              <h4>What I made</h4>
-              <p>FIXME</p>
-              <h4>A choice I made</h4>
-              <p>FIXME</p>
-              <h4>What I learned</h4>
-              <p>FIXME</p>
-            </div>
-          </details>
-          <p class="links"><a href="#" aria-disabled="true">Live page (FIXME)</a> <a href="#" aria-disabled="true">Repo
-              (FIXME)</a></p>
-        </article>
-
-        <article class="card" data-showcase="false">
-          <h3>Imitation, version 1</h3>
-          <p>FIXME: what site did you imitate?</p>
-          <details>
-            <summary>Show details</summary>
-            <div class="body">
-              <h4>What I made</h4>
-              <p>FIXME</p>
-              <h4>A choice I made</h4>
-              <p>FIXME</p>
-              <h4>What I learned</h4>
-              <p>FIXME</p>
-            </div>
-          </details>
-          <p class="links"><a href="#" aria-disabled="true">Live page (FIXME)</a> <a href="#" aria-disabled="true">Repo
-              (FIXME)</a></p>
-        </article>
-
-        <article class="card" data-showcase="false">
-          <h3>Imitation, version 2</h3>
-          <p>FIXME: how is this version different?</p>
-          <details>
-            <summary>Show details</summary>
-            <div class="body">
-              <h4>What I made</h4>
-              <p>FIXME</p>
-              <h4>A choice I made</h4>
-              <p>FIXME</p>
-              <h4>What I learned</h4>
-              <p>FIXME</p>
-            </div>
-          </details>
-          <p class="links"><a href="#" aria-disabled="true">Live page (FIXME)</a> <a href="#" aria-disabled="true">Repo
-              (FIXME)</a></p>
+        <article class="character-card">
+          <img src="images/mikasa.jpg" alt="Mikasa Ackerman">
+          <div class="character-info">
+            <h3>MIKASA ACKERMAN</h3>
+            <p>STRENGTH AND LOYALTY</p>
+          </div>
         </article>
       </div>
     </section>
+
+    <!-- PROJECTS -->
+    <section class="section projects-section" id="projects">
+      <div class="section-heading">
+        <p class="section-label">03 / CLASSIFIED PROJECT FILES</p>
+        <h2>MY WEB DESIGN PROJECTS</h2>
+        <p>Every project represents another step in my journey.</p>
+      </div>
+
+      <div class="project-filters">
+        <button class="filter-btn active" data-filter="all">ALL FILES</button>
+        <button class="filter-btn" data-filter="web">WEB DESIGN</button>
+        <button class="filter-btn" data-filter="creative">CREATIVE</button>
+      </div>
+
+      <div class="project-grid">
+
+        <article class="project-card" data-category="creative">
+          <img src="images/project-adventure.jpg" alt="Choose Your Own Adventure project">
+          <div class="project-info">
+            <p>FILE 001</p>
+            <h3>CHOOSE YOUR OWN ADVENTURE</h3>
+            <p>An interactive story where users make choices that affect the outcome.</p>
+            <a href="#" target="_blank">VIEW PROJECT ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="creative">
+          <img src="images/project-recipe.jpg" alt="Recipe website project">
+          <div class="project-info">
+            <p>FILE 002</p>
+            <h3>RECIPE WEBSITE</h3>
+            <p>A website presenting a recipe with organized instructions and ingredients.</p>
+            <a href="#" target="_blank">VIEW PROJECT ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <img src="images/project-business.jpg" alt="Business card project">
+          <div class="project-info">
+            <p>FILE 003</p>
+            <h3>BUSINESS CARD</h3>
+            <p>A visual identity and business card design for a personal brand.</p>
+            <a href="#" target="_blank">VIEW PROJECT ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <img src="images/project-imitation1.jpg" alt="First imitation project">
+          <div class="project-info">
+            <p>FILE 004</p>
+            <h3>IMITATION PROJECT I</h3>
+            <p>A recreation of an existing design using HTML and CSS.</p>
+            <a href="#" target="_blank">VIEW PROJECT ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <img src="images/project-imitation2.jpg" alt="Second imitation project">
+          <div class="project-info">
+            <p>FILE 005</p>
+            <h3>IMITATION PROJECT II</h3>
+            <p>A second design recreation focused on layout and visual details.</p>
+            <a href="#" target="_blank">VIEW PROJECT ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <img src="images/project-zen.jpg" alt="CSS Zen Garden project">
+          <div class="project-info">
+            <p>FILE 006</p>
+            <h3>CSS ZEN GARDEN</h3>
+            <p>A creative CSS design showing how styling transforms a webpage.</p>
+            <a href="#" target="_blank">VIEW PROJECT ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section class="section featured-section" id="featured">
+      <div class="section-heading">
+        <p class="section-label">04 / SPECIAL OPERATIONS</p>
+        <h2>FEATURED PROJECTS</h2>
+      </div>
+
+      <article class="featured-project">
+        <div class="featured-image">
+          <img src="images/featured-one.jpg" alt="Featured project one">
+        </div>
+        <div class="featured-info">
+          <p>FEATURED FILE 001</p>
+          <h3>MY FAVORITE PROJECT</h3>
+          <p>
+            This project challenged me to think creatively and apply
+            the skills I developed throughout the course.
+          </p>
+          <a href="#" target="_blank">EXPLORE PROJECT ↗</a>
+        </div>
+      </article>
+
+      <article class="featured-project">
+        <div class="featured-image">
+          <img src="images/featured-two.jpg" alt="Featured project two">
+        </div>
+        <div class="featured-info">
+          <p>FEATURED FILE 002</p>
+          <h3>ANOTHER MILESTONE</h3>
+          <p>
+            This project helped me improve my understanding of
+            web design, layout, and visual presentation.
+          </p>
+          <a href="#" target="_blank">EXPLORE PROJECT ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- REFLECTION -->
+    <section class="section reflection-section">
+      <p class="section-label">05 / FINAL REPORT</p>
+      <h2>THE JOURNEY CONTINUES</h2>
+      <p>
+        Web Design 1 taught me how to turn ideas into working websites.
+        I learned how HTML, CSS, and JavaScript work together,
+        and how important creativity and problem-solving are
+        when building something from scratch.
+      </p>
+    </section>
+
   </main>
 
-  <footer class="wrap foot">
-    <p>Images, fonts, code and AI help are credited on the <a href="citations.html">credits page</a>.</p>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <h2>BEYOND THE WALLS</h2>
+    <p>PERSONAL WEB DESIGN PORTFOLIO</p>
+    <a href="citations.html">CREDITS & CITATIONS</a>
+    <p class="copyright">© 2026 — HUMANITY'S LAST DEFENSE</p>
   </footer>
 
-  <!-- Easter egg: type "goal" anywhere on the page -->
-  <dialog id="arcade" aria-labelledby="arcade-title">
-    <h2 id="arcade-title">Penalty shootout</h2>
-    <p id="hud" aria-live="polite"></p>
-    <canvas id="pitch-canvas" width="640" height="360"
-      aria-label="Penalty shootout game. Use the aim buttons below to play with a keyboard."></canvas>
-    <div class="arcade-actions">
-      <button type="button" data-aim="0.17">Aim left</button>
-      <button type="button" data-aim="0.5">Aim centre</button>
-      <button type="button" data-aim="0.83">Aim right</button>
-      <button type="button" id="again">Play again</button>
-      <button type="button" id="leave">Back to portfolio</button>
-    </div>
-  </dialog>
+  <!-- SCROLL PROGRESS -->
+  <div class="scroll-progress" id="scroll-progress"></div>
 
+  <!-- SECRET EASTER EGG -->
+  <div class="secret-modal" id="secret-modal">
+    <div class="secret-content">
+      <button id="close-secret" aria-label="Close">✕</button>
+      <h2>SHINZOU WO SASAGEYO!</h2>
+      <p>YOU HAVE DISCOVERED A CLASSIFIED FILE.</p>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
   <script src="scripts/main.js"></script>
+
 </body>
 
 </html>
+```
